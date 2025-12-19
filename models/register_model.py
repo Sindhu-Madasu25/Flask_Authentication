@@ -1,33 +1,13 @@
-from config import get_db_connection
+from config import db
 
-def insert_user(data, hashed_password):
-    conn = get_db_connection()
-    if conn is None:
-        return False, "Database connection failed"
+class Registration(db.Model):
+    __tablename__ = "registration"
 
-    cursor = conn.cursor()
-
-    cursor.execute("""
-        INSERT INTO registration
-        (first_name, last_name, dob, email, phone_number, gender, address)
-        VALUES (%s, %s, %s, %s, %s, %s, %s)
-    """, (
-        data["first_name"],
-        data["last_name"],
-        data["dob"],
-        data["email"],
-        data["phone_number"],
-        data["gender"],
-        data["address"]
-    ))
-
-    cursor.execute("""
-        INSERT INTO login (username, password)
-        VALUES (%s, %s)
-    """, (data["email"], hashed_password))
-
-    conn.commit()
-    cursor.close()
-    conn.close()
-
-    return True, "Registration successful"
+    id = db.Column(db.Integer, primary_key=True)
+    first_name = db.Column(db.String(100))
+    last_name = db.Column(db.String(100))
+    dob = db.Column(db.Date)
+    email = db.Column(db.String(150), unique=True)
+    phone_number = db.Column(db.String(15))
+    gender = db.Column(db.String(15))
+    address = db.Column(db.Text)

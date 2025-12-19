@@ -1,19 +1,8 @@
-from config import get_db_connection
+from config import db
 
-def get_user_by_username(username):
-    conn = get_db_connection()
-    if conn is None:
-        return None
+class Login(db.Model):
+    __tablename__ = "login"
 
-    cursor = conn.cursor(dictionary=True, buffered=True)
-
-    cursor.execute(
-        "SELECT * FROM login WHERE username = %s",
-        (username,)
-    )
-    user = cursor.fetchone()
-
-    cursor.close()
-    conn.close()
-
-    return user
+    login_id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(150), unique=True)
+    password = db.Column(db.String(255))

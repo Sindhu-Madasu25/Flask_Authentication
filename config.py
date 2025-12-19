@@ -1,15 +1,12 @@
-import mysql.connector
+from flask_sqlalchemy import SQLAlchemy
 
-def get_db_connection():
-    try:
-        return mysql.connector.connect(
-            host="localhost",
-            user="root",
-            password="root",
-            database="flask_db",
-            port=3306,
-            use_pure=True
-        )
-    except mysql.connector.Error as e:
-        print("DB CONNECTION ERROR:", e)
-        return None
+db = SQLAlchemy()
+
+def init_db(app):
+    app.config['SQLALCHEMY_DATABASE_URI'] = (
+        "mysql+pymysql://root:root@localhost/flask_db"
+    )
+    app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+    db.init_app(app)
+
